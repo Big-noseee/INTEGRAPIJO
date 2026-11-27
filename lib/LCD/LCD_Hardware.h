@@ -125,12 +125,12 @@ extern "C" {
 
 // Pines del Arduino a los que está conectada cada señal del display
 // ---------------------------------------------------------------------------
-#define     LCD_RS_PIN      16         //!< RS: 0 = instrucción, 1 = dato
-#define     LCD_E_PIN       15       //!< E: habilita la transferencia
-#define     LCD_D4_PIN      4       //!< Bus de datos, bit 4
-#define     LCD_D5_PIN      5      //!< Bus de datos, bit 5
-#define     LCD_D6_PIN      6      //!< Bus de datos, bit 6
-#define     LCD_D7_PIN      7      //!< Bus de datos, bit 7 (al leer, es el busy flag)
+#define     LCD_RS_PIN      4         //!< RS: 0 = instrucción, 1 = dato
+#define     LCD_E_PIN       5         //!< E: habilita la transferencia
+#define     LCD_D4_PIN      6         //!< Bus de datos, bit 4
+#define     LCD_D5_PIN      7         //!< Bus de datos, bit 5
+#define     LCD_D6_PIN      8         //!< Bus de datos, bit 6
+#define     LCD_D7_PIN      9         //!< Bus de datos, bit 7 (al leer, es el busy flag)
 
 // RW: 0 = escritura, 1 = lectura.
 // En modo LCD_ESPERA_DEMORA el micro nunca lee, así que RW puede cablearse a GND
@@ -213,8 +213,8 @@ extern "C" {
 // Son demoras "bloqueantes": el micro no hace otra cosa mientras espera.
 // delay() usa el Timer0 que configura Arduino, por eso necesita las interrupciones
 // habilitadas (en setup() y loop() ya lo están).
-#define     LCD_DELAY_US(us)    delayMicroseconds(us)
-#define     LCD_DELAY_MS(ms)    delay(ms)
+#define     LCD_DELAY_US(us)    _delay_us(us)
+#define     LCD_DELAY_MS(ms)    _delay_ms(ms)
 
 #ifdef __cplusplus
 }
