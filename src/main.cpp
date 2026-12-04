@@ -48,18 +48,16 @@ int main()
 	LCD_Init(LCD_2LINE, LCD_CURSOROFF, LCD_5x8DOTS); // 2 filas, sin cursor, caracteres de 5x8
 	LCD_InitCGRAM();								 // inicializa la memoria de caracteres definidos por el usuario (CGRAM)
 
-	while (1)
-	{
+	LCD_Clear();
+	LCD_Msg2LCD("  VIVA PÉRON");
 
-		// LCD_Msg2LCD(" off off off off");
-		
-		char reg_one[16];
-		snprintf(reg_one, sizeof(reg_one), "valor %d", valorAdc);
-		LCD_SetCursor(1, 1);  // fila 2, posición 0
-		LCD_Msg2LCD(reg_one); // fila 1 (después de LCD_Init el cursor está ahí)
-	}
+	/*char reg_one[16];
+	snprintf(reg_one, sizeof(reg_one), "valor %d", valorAdc);
+	LCD_SetCursor(1, 1);  // fila 2, posición 0
+	LCD_Msg2LCD(reg_one); // fila 1 (después de LCD_Init el cursor está ahí)
 
-	/*
+	*/
+
 	while (1)
 	{
 
@@ -113,7 +111,7 @@ int main()
 			LCD_SetCursor(2, 13);
 			LCD_Msg2LCD("off ");
 		}
-	}*/
+	}
 }
 
 ISR(TIMER0_COMPA_vect)

@@ -1,5 +1,8 @@
 #include <arduino.h>
 
+#ifndef Pertica_H
+#define Pertica_H
+
 #define bit_1(SFR, BIT) SFR |= (1 << BIT)
 #define bit_0(SFR, BIT) SFR &= ~(1 << BIT)
 //=========================================================================================
@@ -48,3 +51,5 @@ static inline void initADC0(void)
   ADCSRA |= (1 << ADIE) | (1 << ADATE);
   /* Habillitamos el ADC */
   ADCSRA |= (1 << ADEN);}
+
+  #endif //Pertica_H
