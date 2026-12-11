@@ -85,6 +85,11 @@ int main()
 			{
 				texto2[i + 1] = 4;
 			}
+			if (No_enteros!=0)
+			{
+				texto2[i + 1] = No_enteros-1;
+			}
+			
 			LCD_SetCursor(2, 1);
 			LCD_Msg2LCD(texto2);
 		}
