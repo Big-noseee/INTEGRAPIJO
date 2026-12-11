@@ -52,7 +52,8 @@
 #define     LCD_T_LENTO_MS          2       //!< Clear display y Return home (tardan hasta 1,52 ms)
 #define     LCD_T_RAPIDO_US         50      //!< Las demás instrucciones y los datos (hasta 37 us)
 #define     LCD_T_PULSO_US          1       //!< Ancho del pulso de E (mín. 460 ns) y espera hasta
-                                            //!< que el dato leído sea válido (máx. 360 ns)
+
+//!< que el dato leído sea válido (máx. 360 ns)
 
 #define     LCD_NIBBLE_INIT_8BITS   0x03    //!< Nibble alto de "function set, bus de 8 bits"
 #define     LCD_NIBBLE_INIT_4BITS   0x02    //!< Nibble alto de "function set, bus de 4 bits"

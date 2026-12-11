@@ -126,6 +126,7 @@ extern "C"
 
 // Pines del Arduino a los que está conectada cada señal del display
 // ---------------------------------------------------------------------------
+/*
 #define LCD_RS_PIN 4 //!< RS: 0 = instrucción, 1 = dato
 #define LCD_E_PIN  5  //!< E: habilita la transferencia
 #define LCD_D4_PIN 6 //!< Bus de datos, bit 4
@@ -138,7 +139,7 @@ extern "C"
 // (escritura fija). En ese caso comentar este define: el pin queda libre para otro uso.
 // Si está definido, el pin se mantiene en 0 y sólo pasa a 1 al leer el busy flag.
 #define LCD_RW_PIN 7
-
+*/
 // Error de compilación si se pide leer el busy flag pero RW no está conectado a un pin
 #if (LCD_MODO_ESPERA == LCD_ESPERA_BUSY_FLAG) && !defined(LCD_RW_PIN)
 #error "LCD_ESPERA_BUSY_FLAG necesita RW conectado a un pin: defina LCD_RW_PIN"
@@ -161,8 +162,8 @@ extern "C"
 #define LCD_E(x)  x ? bit_1(PORTD, PD5) : bit_0(PORTD, PD5);
 #define LCD_D4(x) x ? bit_1(PORTD, PD6) : bit_0(PORTD, PD6);
 #define LCD_D5(x) x ? bit_1(PORTD, PD7) : bit_0(PORTD, PD7);
-#define LCD_D6(x) x ? bit_1(PORTD, PB0) : bit_0(PORTD, PB0);
-#define LCD_D7(x) x ? bit_1(PORTD, PB1) : bit_0(PORTD, PB1);
+#define LCD_D6(x) x ? bit_1(PORTB, PB0) : bit_0(PORTB, PB0);
+#define LCD_D7(x) x ? bit_1(PORTB, PB1) : bit_0(PORTB, PB1);
 
 #ifdef LCD_RW_PIN
 #define LCD_RW(x) digitalWrite(LCD_RW_PIN, (x))

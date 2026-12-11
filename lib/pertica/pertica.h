@@ -44,12 +44,13 @@ int16_t encoder(int16_t Valor_tiempo_encoder);
 static inline void initADC0(void)
 {
   /* usamos como referencia el valor de AVCC */
-  ADMUX |= (1 << REFS0);
+  ADMUX |= (1 << REFS0) | (1 << MUX0);
   /* ADC clock prescaler 16MHz/128 = 125KHz */
   ADCSRA |= (1 << ADPS2) | (1 << ADPS1) | (1 << ADPS0);
   /* Habilito las interrupciones del conversor AD con ADIE y fijo el modo freerunning con ADATE*/
   ADCSRA |= (1 << ADIE) | (1 << ADATE);
   /* Habillitamos el ADC */
-  ADCSRA |= (1 << ADEN);}
+  ADCSRA |= (1 << ADEN);
+}
 
   #endif //Pertica_H
