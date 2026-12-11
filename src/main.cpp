@@ -65,8 +65,8 @@ int main()
 			tension = (uint32_t)valorAdc * 5000 / 1023; // casteamos adc en 32 bits
 			char texto[17];
 			memset(texto, ' ', 17);
-			snprintf(texto, 17, "%.4d mV ", tension);
-			LCD_SetCursor(1, 1);
+			snprintf(texto, 17, "tension %d mV", tension);
+			LCD_SetCursor(1, 0);
 			LCD_Msg2LCD(texto);
 			
 			char texto2[17];
@@ -89,9 +89,15 @@ int main()
 			{
 				texto2[i + 1] = No_enteros-1;
 			}
-			texto2[0]=7;
+			
+			texto2[0]=5;
 			LCD_SetCursor(2, 0);
 			LCD_Msg2LCD(texto2);
+
+			texto2[0]=6;
+			LCD_SetCursor(2, 15);
+			LCD_Msg2LCD(texto2);
+						
 		}
 	}
 }
