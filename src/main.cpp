@@ -89,8 +89,8 @@ int main()
 			{
 				texto2[i + 1] = No_enteros-1;
 			}
-			
-			LCD_SetCursor(2, 1);
+			texto2[0]=7;
+			LCD_SetCursor(2, 0);
 			LCD_Msg2LCD(texto2);
 		}
 	}
